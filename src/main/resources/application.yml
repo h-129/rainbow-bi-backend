@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: user-center-backend
+  profiles:
+    active: dev,secret
+  servlet:
+    multipart:
+      max-file-size: 10MB #单个文件最大大小
+      max-request-size: 10MB #整个请求最大大小
+
+# mybatis plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 开启驼峰命名
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印sql
+  global-config:
+    db-config:
+      logic-delete-field: is_delete # 全局逻辑删除字段名(deleted为实体类属性名称)
+      logic-delete-value: 1 # 逻辑已删除值。可选，默认值为 1
+      logic-not-delete-value: 0 # 逻辑未删除值。可选，默认值为 0
+      update-strategy: not_null # 只更新非空字段
+
+#knife4j文档配置
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.okcl.usercenterbackend.controller
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+#日志级别
+logging:
+  level:
+    com.okc.simpleserver.controller: info
+    com.okc.simpleserver.service: debug
+    com.okc.simpleserver.mapper: debug
+#jwt配置
+jwt:
+  secret-key: abcdefghijklmnopqrstuvwxyz123456
+  ttlMillis: 7200000
+  header: Authorization
+#忽略的url地址
+ignore:
+  url:
+    - /user/login
+    - /user/register
+    - /common/captcha
+    #    knife4j忽略配置
+    - /doc.html/**
+    - /webjars/**
+    - /v3/**
+    - /swagger-ui/**
+    - /swagger-resources/**
+    - /favicon.ico

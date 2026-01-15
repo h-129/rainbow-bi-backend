@@ -1,0 +1,25 @@
+#服务配置
+server:
+  port: 8059
+  servlet:
+    context-path: /api
+
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.58.161/bi_db
+    username: root
+    password: root
+  data:
+    redis:
+      database: 3
+      host: 192.168.58.161
+      port: 6380
+      timeout: 10000
+  rabbitmq:
+    host: 192.168.58.161
+    port: 5672
+    username: guest
+    password: guest
+
