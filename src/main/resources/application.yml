@@ -41,9 +41,9 @@ knife4j:
 #日志级别
 logging:
   level:
-    com.okc.simpleserver.controller: info
-    com.okc.simpleserver.service: debug
-    com.okc.simpleserver.mapper: debug
+    com.okc.rainbowbibackend.controller: info
+    com.okc.rainbowbibackend.service: debug
+    com.okc.rainbowbibackend.mapper: debug
 #jwt配置
 jwt:
   secret-key: abcdefghijklmnopqrstuvwxyz123456
